@@ -1,6 +1,6 @@
-
 import './App.css'
 import { useState } from 'react'
+import html2canvas from 'html2canvas'
 
 function App() {
   const [clientName, setClientName] = useState('')
@@ -32,9 +32,32 @@ function App() {
   const deliveryAmount = orderType === 'delivery' ? deliveryPrice : 0
   const grandTotal = itemTotal + deliveryAmount
 
+  const handleGenerarTicket = async () => {
+    const element = document.getElementById('ticket')
+    if (!element) return
+    try {
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true,
+      })
+      canvas.toBlob((blob) => {
+        if (!blob) return
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `ticket-${Date.now()}.png`
+        a.click()
+        URL.revokeObjectURL(url)
+      }, 'image/png')
+    } catch (err) {
+      console.error('Error al generar el ticket:', err)
+    }
+  }
+
   return (
     <div className="">
-      <div className="">
+      <div className="" id="ticket">
         {/* Logo y encabezado */}
         <div className="flex flex-col items-center gap-2">
           <div className="w-[60px] h-auto flex items-center justify-center">
@@ -233,6 +256,14 @@ function App() {
           Gracias por su preferencia <span className="text-red-500">❤</span>
         </p>
       </div>
+
+      <button
+        type="button"
+        onClick={handleGenerarTicket}
+        className="mt-6 w-full py-3 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-lg transition-colors"
+      >
+        Generar ticket
+      </button>
     </div>
   )
 }
