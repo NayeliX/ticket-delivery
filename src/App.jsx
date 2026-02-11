@@ -51,12 +51,12 @@ function App() {
   }
 
   return (
-    <div className="max-w-[400px] mx-auto min-h-screen bg-gray-100 flex flex-col items-center py-8">
+    <div className="max-w-[400px] mx-auto min-h-screen flex flex-col items-center">
       <Ticket />
       <button
         type="button"
         onClick={handleGenerarTicket}
-        className="mt-6 w-full py-3 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-lg transition-colors"
+        className="mt-[10px] w-full py-[3px] px-[4px] bg-[#0000FF] hover:bg-[#00000F] text-[#F4F4F4] font-semibold rounded-[50px]"
       >
         Generar ticket
       </button>

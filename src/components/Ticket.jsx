@@ -32,7 +32,7 @@ function Ticket() {
 
   return (
     <div
-      className="w-full max-w-md bg-white shadow-md border border-gray-200 px-[20px] py-[20px]"
+      className="w-full max-w-md bg-white shadow-md border border-[#474b4e] px-[20px] py-[20px]"
       id="ticket"
     >
       {/* Logo y encabezado */}
@@ -40,15 +40,15 @@ function Ticket() {
         <div className="w-[60px] h-auto flex items-center justify-center">
           <img src="/logo.png" alt="Logo" className="w-full h-full object-cover" />
         </div>
-        <p className="text-[11px]  uppercase text-gray-700">
+        <p className="text-[11px]  uppercase text-[#474b4e]">
           Comida por Delivery / Recojo
         </p>
       </div>
 
-      <hr className="my-4 border-gray-300" />
+      <hr className="my-[4px] border-[#474b4e]" />
 
       {/* Datos del cliente */}
-      <div className="space-y-1 text-[12px] text-left">
+      <div className="space-y-[2px] text-[12px] text-left">
         <p>
           <span className="font-semibold">Cliente:</span>{' '}
           <input
@@ -56,15 +56,13 @@ function Ticket() {
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
             placeholder=""
-            className="border-0 border-b border-gray-400 bg-transparent outline-none focus:ring-0 focus:border-gray-600 min-w-[180px]"
+            className="border-0 border-b border-[#474b4e] bg-transparent outline-none focus:ring-0 focus:border-[#474b4e] min-w-[180px]"
           />
         </p>
         <p className="flex flex-col">
           <span>
             <span className="font-semibold">Fecha:</span> {dateString}
           </span>
-        </p>
-        <p className="flex flex-col">
           <span>
             <span className="font-semibold">Hora:</span> {timeString}
           </span>
@@ -72,9 +70,9 @@ function Ticket() {
       </div>
 
       {/* Tipo de pedido */}
-      <div className="mt-4 space-y-1 text-[12px] text-left">
+      <div className="mt-[2px] space-y-[2px] text-[12px] text-left">
         <p className="font-semibold">Tipo de pedido:</p>
-        <div className="flex gap-6 items-center">
+        <div className="flex gap-[6px] items-center">
           <label className="flex items-center gap-1">
             <input
               type="radio"
@@ -100,18 +98,18 @@ function Ticket() {
         </div>
       </div>
 
-      <hr className="my-4 border-gray-300" />
+      
 
       {/* Tabla de productos */}
-      <div className="mt-6">
-        <div className="grid grid-cols-[1.7fr_0.5fr_0.8fr_0.8fr] text-[11px] font-semibold tracking-[0.15em] uppercase border-b border-gray-300 pb-1 mb-[10px]">
+      <div className="mt-[16px]">
+        <div className="grid grid-cols-[1.7fr_0.5fr_0.8fr_0.8fr] text-[11px] font-semibold tracking-[0.15em] uppercase border-b border-[#474b4e] pb-[1px] mb-[10px]">
           <span className="text-left">Descripción</span>
           <span className="text-center">Cant</span>
           <span className="text-center">Precio</span>
           <span className="text-right">Total</span>
         </div>
 
-        <div className="pt-3 pb-6 text-[12px]">
+        <div className="pt-[3px] pb-[6px] text-[12px]">
           <div className="grid grid-cols-[1.7fr_0.5fr_0.8fr_0.8fr] items-start gap-y-1">
             <span>
               <select
@@ -138,7 +136,7 @@ function Ticket() {
                 onKeyDown={(e) => {
                   if (['e', 'E', '+', '-', '.', ','].includes(e.key)) e.preventDefault()
                 }}
-                className="w-[8px] text-center px-1 py-0.5 border-0 bg-red outline-none focus:ring-0"
+                className="w-[8px] text-center px-[1px] py-[0.5px] border-0 outline-none focus:ring-0"
               />
             </span>
             <span id="precio" className="text-center">
@@ -149,10 +147,10 @@ function Ticket() {
         </div>
       </div>
 
-      <hr className="border-gray-300" />
+      <hr className="border-[#474b4e]" />
 
       {/* Resumen de montos */}
-      <div className="mt-4 space-y-1 text-[12px]">
+      <div className="mt-[4px] space-y-[2px] text-[12px]">
         <div className="flex justify-between">
           <span>Subtotal</span>
           <span>s/ {itemTotal.toFixed(2)}</span>
@@ -177,23 +175,23 @@ function Ticket() {
               onKeyDown={(e) => {
                 if (['e', 'E', '+', '-', ','].includes(e.key)) e.preventDefault()
               }}
-              className="w-24 text-right border-0 border-b border-gray-400 bg-transparent px-1 py-0.5 outline-none focus:ring-0 focus:border-gray-600"
+              className="w-[50px] text-right border-0 px-[1px] py-[0.5px] outline-none focus:ring-0 focus:border-[#474b4e]"
             />
           ) : (
             <span id="delivery-price">s/ {deliveryAmount.toFixed(2)}</span>
           )}
         </div>
-        <div className="flex justify-between font-semibold mt-2">
-          <span className="tracking-[0.15em] uppercase font-bold">Total a pagar</span>
-          <span className="font-bold">s/ {grandTotal.toFixed(2)}</span>
+        <div className="flex justify-between mt-[2px]">
+          <span className="tracking-[0.15em] uppercase" style={{ fontWeight: 'bold' }}>Total a pagar</span>
+          <span style={{ fontWeight: 'bold' }}>s/ {grandTotal.toFixed(2)}</span>
         </div>
       </div>
 
       {/* Forma de pago */}
-      <div className="mt-6 text-[12px] space-y-1">
+      <div className="mt-[16px] text-[12px] space-y-[2px]">
         <p className="font-semibold text-left">Forma de pago:</p>
-        <div className="flex gap-6 items-center">
-          <label className="flex items-center gap-1">
+        <div className="flex gap-[6px] items-center">
+          <label className="flex items-center gap-[1px]">
             <input
               type="radio"
               name="paymentMethod"
@@ -204,7 +202,7 @@ function Ticket() {
             />
             <span>Efectivo</span>
           </label>
-          <label className="flex items-center gap-1">
+          <label className="flex items-center gap-[1px]">
             <input
               type="radio"
               name="paymentMethod"
@@ -215,7 +213,7 @@ function Ticket() {
             />
             <span>Yape</span>
           </label>
-          <label className="flex items-center gap-1">
+          <label className="flex items-center gap-[1px]">
             <input
               type="radio"
               name="paymentMethod"
@@ -230,8 +228,8 @@ function Ticket() {
       </div>
 
       {/* Mensaje final */}
-      <p className="mt-8 text-center text-[11px] tracking-[0.25em] uppercase">
-        Gracias por su preferencia <span className="text-red-500">❤</span>
+      <p className="mt-[16px] text-center text-[11px] tracking-[0.25em] uppercase">
+        Gracias por su preferencia <span className="text-[#F44336]">❤</span>
       </p>
     </div>
   )
