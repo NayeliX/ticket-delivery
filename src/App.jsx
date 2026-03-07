@@ -18,22 +18,28 @@ function App() {
         backgroundColor: '#ffffff',
         useCORS: true,
         onclone(clonedDoc) {
-          // En la captura, reemplazamos el <select> por solo el texto seleccionado
-          const clonedSelect = clonedDoc.getElementById('description-select')
-          if (clonedSelect && clonedSelect instanceof HTMLSelectElement) {
-            const text =
-              clonedSelect.options[clonedSelect.selectedIndex]?.text || ''
-            const span = clonedDoc.createElement('span')
-            span.textContent = text
-            span.style.display = 'inline-block'
-            span.style.padding = '2px 4px'
-            span.style.fontSize = '11px'
-            span.style.backgroundColor = '#ffffff'
-            span.style.whiteSpace = 'nowrap'
-            if (clonedSelect.parentNode) {
-              clonedSelect.parentNode.replaceChild(span, clonedSelect)
+          // En la captura, reemplazamos cada <select> de descripción por solo el texto seleccionado
+          const selects = clonedDoc.querySelectorAll('.description-select')
+          selects.forEach((clonedSelect) => {
+            if (clonedSelect instanceof HTMLSelectElement) {
+              const text =
+                clonedSelect.options[clonedSelect.selectedIndex]?.text || ''
+              const span = clonedDoc.createElement('span')
+              span.textContent = text
+              span.style.display = 'inline-block'
+              span.style.padding = '2px 4px'
+              span.style.fontSize = '11px'
+              span.style.backgroundColor = '#ffffff'
+              span.style.whiteSpace = 'nowrap'
+              if (clonedSelect.parentNode) {
+                clonedSelect.parentNode.replaceChild(span, clonedSelect)
+              }
             }
-          }
+          })
+          // Ocultar botones de acción en la captura
+          clonedDoc.querySelectorAll('.no-capture').forEach((el) => {
+            if (el instanceof HTMLElement) el.style.display = 'none'
+          })
         },
       })
       canvas.toBlob((blob) => {

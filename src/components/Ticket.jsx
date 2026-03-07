@@ -1,11 +1,12 @@
 import { useState } from 'react'
 
+const PRICE_BY_SIZE = { pequena: 9, mediana: 18, grande: 35 }
+
 function Ticket() {
   const [clientName, setClientName] = useState('')
   const [orderType, setOrderType] = useState('delivery')
   const [paymentMethod, setPaymentMethod] = useState('yape')
-  const [size, setSize] = useState('pequena')
-  const [quantity, setQuantity] = useState(1)
+  const [items, setItems] = useState([{ size: 'pequena', quantity: 1 }])
   const [deliveryPrice, setDeliveryPrice] = useState(0)
 
   const [dateString] = useState(() => {
@@ -25,8 +26,27 @@ function Ticket() {
     return `${hours}:${minutes} ${ampm}`
   })
 
-  const price = size === 'pequena' ? 9 : size === 'mediana' ? 18 : 35
-  const itemTotal = quantity * price
+  const updateItem = (index, field, value) => {
+    setItems((prev) =>
+      prev.map((item, i) =>
+        i === index ? { ...item, [field]: value } : item
+      )
+    )
+  }
+
+  const addItem = () => {
+    setItems((prev) => [...prev, { size: 'pequena', quantity: 1 }])
+  }
+
+  const removeItem = (index) => {
+    if (items.length <= 1) return
+    setItems((prev) => prev.filter((_, i) => i !== index))
+  }
+
+  const itemTotal = items.reduce(
+    (sum, item) => sum + item.quantity * PRICE_BY_SIZE[item.size],
+    0
+  )
   const deliveryAmount = orderType === 'delivery' ? deliveryPrice : 0
   const grandTotal = itemTotal + deliveryAmount
 
@@ -109,42 +129,64 @@ function Ticket() {
           <span className="text-right">Total</span>
         </div>
 
-        <div className="pt-[3px] pb-[6px] text-[12px]">
-          <div className="grid grid-cols-[1.7fr_0.5fr_0.8fr_0.8fr] items-start gap-y-1">
-            <span>
-              <select
-                id="description-select"
-                className="text-[11px] w-full border-0 bg-white outline-none focus:ring-0"
-                value={size}
-                onChange={(e) => setSize(e.target.value)}
+        <div className="pt-[3px] pb-[6px] text-[12px] space-y-2">
+          {items.map((item, index) => {
+            const price = PRICE_BY_SIZE[item.size]
+            const lineTotal = item.quantity * price
+            return (
+              <div
+                key={index}
+                className="grid grid-cols-[1.7fr_0.5fr_0.8fr_0.8fr_auto] items-center gap-x-2 gap-y-1"
               >
-                <option value="pequena">Cancha achicharronada SOLITARIO</option>
-                <option value="mediana">Cancha achicharronada JUNTITOS</option>
-                <option value="grande">Cancha achicharronada TODITOS</option>
-              </select>
-            </span>
-            <span className="text-center">
-              <input
-                id="cantidad"
-                type="number"
-                min={1}
-                value={quantity}
-                onChange={(e) => {
-                  const soloNumeros = e.target.value.replace(/\D/g, '')
-                  setQuantity(Math.max(1, parseInt(soloNumeros, 10) || 1))
-                }}
-                onKeyDown={(e) => {
-                  if (['e', 'E', '+', '-', '.', ','].includes(e.key)) e.preventDefault()
-                }}
-                className="w-[8px] text-center px-[1px] py-[0.5px] border-0 outline-none focus:ring-0"
-              />
-            </span>
-            <span id="precio" className="text-center">
-              s/ {price.toFixed(2)}
-            </span>
-            <span id="total" className="text-right">s/ {itemTotal.toFixed(2)}</span>
-          </div>
+                <span>
+                  <select
+                    className="description-select text-[11px] w-full border-0 bg-white outline-none focus:ring-0"
+                    value={item.size}
+                    onChange={(e) => updateItem(index, 'size', e.target.value)}
+                  >
+                    <option value="pequena">Cancha achicharronada SOLITARIO</option>
+                    <option value="mediana">Cancha achicharronada JUNTITOS</option>
+                    <option value="grande">Cancha achicharronada TODITOS</option>
+                  </select>
+                </span>
+                <span className="text-center">
+                  <input
+                    type="text"
+                    value={item.quantity}
+                    onChange={(e) => {
+                      updateItem(index, "quantity", e.target.value)
+                    }}
+                    onBlur={() => {
+                      if (!item.quantity) {
+                        updateItem(index, "quantity", "1")
+                      }
+                    }}
+                    className="w-[40px] text-center px-[1px] py-[0.5px] border-0 outline-none focus:ring-0"
+                  />
+                </span>
+                <span className="text-center">s/ {price.toFixed(2)}</span>
+                <span className="text-right">s/ {lineTotal.toFixed(2)}</span>
+                <button
+                  type="button"
+                  onClick={() => removeItem(index)}
+                  disabled={items.length <= 1}
+                  className="no-capture text-[#474b4e] hover:text-red-600 disabled:opacity-40 disabled:cursor-not-allowed p-0.5"
+                  title="Quitar ítem"
+                  aria-label="Quitar ítem"
+                >
+                  ✕
+                </button>
+              </div>
+            )
+          })}
         </div>
+        <button
+          type="button"
+          onClick={addItem}
+          className="no-capture mt-1 text-[11px] text-[#474b4e] border border-dashed border-[#474b4e] rounded px-2 py-1 hover:bg-gray-100"
+        >
+          + Agregar ítem
+        </button>
       </div>
 
       <hr className="border-[#474b4e]" />
